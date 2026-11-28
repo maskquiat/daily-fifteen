@@ -600,7 +600,7 @@
     .hm-title{font-family:'Libre Baskerville',serif;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0;color:#121212;white-space:nowrap}
     .hm-tag{margin:0;font-family:'Libre Baskerville',serif;font-style:italic;font-size:13px;color:#4A4A4A;text-align:center}
     .hm-wrap{flex:1 1 auto;min-height:0;width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:10px 12px 6px;display:flex;flex-direction:column;justify-content:center}
-    .hm-grid{flex:1 1 auto;min-height:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr))}
+    .hm-grid{flex:1 1 auto;min-height:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr)) auto}
     .hm-tile{position:relative;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:16px;padding:12px;color:#121212;text-decoration:none;box-sizing:border-box;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;font-family:'Source Sans 3',sans-serif}
     a.hm-tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(18,18,18,.22);border-color:#C9C2B4}
     a.hm-tile:active{transform:scale(.98)}
@@ -630,15 +630,24 @@
     .hm-board span.hm-gap{background:transparent;border:1.5px dashed rgba(255,255,255,.35);box-sizing:border-box}
     .hm-soon{display:none;border:2px dashed #C9C2B4;background:transparent;color:#4A4A4A}
     .hm-soon .hm-icon{border:2px dashed #A39E93;box-sizing:border-box;box-shadow:none}
-    .hm-next{grid-column:auto;background:#2C3E50;border-color:#2C3E50;color:#F9F8F4;flex-direction:column;align-items:stretch;justify-content:space-between;padding:12px;border-radius:16px}
+    .hm-next{grid-column:1/-1;background:#2C3E50;border-color:#2C3E50;color:#F9F8F4;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:7px 14px;border-radius:14px}
+    .hm-next .hm-nexthead{gap:8px}
     .hm-nexthead{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .hm-next .hm-cat{display:block;color:#D5DCE3}
-    .hm-clock{font-family:'Libre Baskerville',serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+    .hm-clock{font-family:'Libre Baskerville',serif;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
     .hm-nextmark{width:20px;height:20px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35);border-radius:5px}
     .hm-nextnote{display:none;margin:0;font-size:14px;line-height:1.4;color:#D5DCE3}
     .hm-foot{flex:0 0 auto;width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 16px max(6px,env(safe-area-inset-bottom));font-size:12px;color:#4A4A4A;font-family:'Source Sans 3',sans-serif}
     .hm-foot button{background:none;border:0;padding:4px 2px;color:#4A4A4A;font:inherit;cursor:pointer}
     .hm-foot button:hover{color:#121212;text-decoration:underline}
+    @media (max-width:639px){
+      .hm-tile:not(.hm-next):not(.hm-feature){flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
+      .hm-tile:not(.hm-next):not(.hm-feature) .hm-iconwrap{flex:0 0 auto;width:auto;min-height:0;container-type:normal}
+      .hm-tile:not(.hm-next):not(.hm-feature) .hm-icon{--i:clamp(34px,calc((100dvh - 380px) / 7),54px)}
+      .hm-tile:not(.hm-next):not(.hm-feature) .hm-text{text-align:left;display:flex;flex-direction:column;gap:2px}
+      .hm-tile:not(.hm-next):not(.hm-feature) .hm-meta{display:none}
+      .hm-tile .hm-badge{top:6px;right:6px;font-size:11px;padding:2px 6px}
+    }
     @media (max-width:639px) and (max-height:700px){
       .hm-tile{padding:10px;gap:4px}
       .hm-iconwrap{min-height:30px}
@@ -656,7 +665,7 @@
       .hm-title{font-size:38px}
       .hm-tag{font-size:16px}
       .hm-wrap{padding:16px 24px 8px}
-      .hm-grid{gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));max-height:760px}
+      .hm-grid{gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr)) auto;max-height:760px}
       .hm-tile{padding:16px;gap:8px;border-radius:18px}
       .hm-meta{justify-content:space-between}
       .hm-cat{font-size:12px}
@@ -671,14 +680,14 @@
       .hm-fplay-sm{display:none}
       .hm-board{--t:26px;gap:4px;padding:7px;border-radius:11px}
       .hm-soon{display:flex}
-      .hm-next{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:space-between;padding:16px;border-radius:18px}
+      .hm-next{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:16px;padding:9px 18px;border-radius:16px}
       .hm-nexthead{justify-content:space-between}
       .hm-nextmark{width:24px;height:24px}
-      .hm-clock{font-size:30px}
-      .hm-nextnote{display:block}
+      .hm-clock{font-size:22px}
+      .hm-nextnote{display:block;font-size:13px}
     }
     @media (min-width:1024px){
-      .hm-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));max-height:640px}
+      .hm-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr)) auto;max-height:680px}
       .hm-feature{grid-column:span 2}
       .hm-feature{padding:18px;gap:18px}
       .hm-board{--t:clamp(22px,calc((100vh - 372px) / 9.2),32px)}
@@ -707,6 +716,88 @@
       .hm-grid{grid-template-rows:none;grid-auto-rows:auto}
       .hm-tile{min-height:110px}
     }
+    /* ===== ATLAS (daily geography) ===== */
+    .at-root{width:100%;max-width:480px;margin:0 auto;font-family:'Source Sans 3',sans-serif;color:#121212;text-align:left;box-sizing:border-box}
+    .at-root *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+    .at-root button,.at-root input{font:inherit;color:inherit}
+    .at-root button{cursor:pointer;touch-action:manipulation}
+    .at-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 0 8px;border-bottom:1px solid #DCD7CC}
+    .at-title{font-family:'Libre Baskerville',serif;font-weight:700;font-size:26px;line-height:1;letter-spacing:-.02em;margin:0}
+    .at-sub{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4A4A4A;margin-top:6px}
+    .at-tries{display:flex;gap:5px;padding-bottom:2px}
+    .at-tries i{width:9px;height:9px;border-radius:50%;background:#121212;display:block}
+    .at-tries i.used{background:#B03A2E;opacity:.35}
+    .at-tries i.win{background:#2F7A4F}
+    .at-map{position:relative;margin:10px 0 8px;background:linear-gradient(180deg,#2A6496,#1E4D78);border-radius:14px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(18,18,18,.55)}
+    .at-map svg{display:block;width:100%;height:auto}
+    .at-map .at-lbl{font:700 11px 'Source Sans 3',sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(10,30,50,.65);stroke-width:2.5px}
+    .at-maptag{position:absolute;left:10px;bottom:7px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+    .at-map.compact{margin:2px 0 0;border-radius:10px}
+    .gt-area:has(.at-stage){justify-content:flex-start;padding-top:4px}
+    .at-stage .at-card{margin-top:6px}
+    .gt-area:has(.at-stage) .gt-toast{top:auto;bottom:10px;z-index:8}
+    .at-ctries{display:flex;justify-content:center;margin-bottom:6px}
+    .at-how{font-size:13px;color:#4A4A4A;line-height:1.4;margin:0 2px 8px}
+    .at-how b{color:#121212}
+    .at-clues{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+    .at-clue{display:inline-flex;align-items:center;gap:6px;border:1px solid #DCD7CC;background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;line-height:1.25}
+    .at-clue b{font-weight:700}
+    .at-clue small{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A4A4A}
+    .at-clue.locked{background:transparent;border-style:dashed;color:#A39E93}
+    .at-clue.locked small{color:#A39E93}
+    .at-clue.new{animation:atPop .5s ease}
+    @keyframes atPop{0%{transform:scale(.85);background:#FFF3D6}100%{transform:scale(1)}}
+    /* input sits right under the clues so it stays above the phone keyboard; suggestions drop DOWN over the guesses */
+    .at-inrow{position:relative;display:flex;gap:8px;z-index:6}
+    .at-inrow input{flex:1;font-size:16px;padding:11px 12px;border:1.5px solid #121212;border-radius:6px;background:#fff;outline:none;width:100%}
+    .at-inrow input:focus{box-shadow:0 0 0 3px rgba(30,77,120,.18)}
+    .at-go{background:#121212;color:#F9F8F4 !important;border:none;border-radius:6px;padding:0 16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+    .at-sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #DCD7CC;border-radius:8px;box-shadow:0 14px 28px -12px rgba(0,0,0,.4);overflow:hidden}
+    .at-sugg[hidden]{display:none}
+    .at-sugg button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #EFECE5;padding:11px 12px;font-size:15px}
+    .at-sugg button:last-child{border-bottom:0}
+    .at-sugg button.act{background:#EFECE5}
+    .at-msg{min-height:16px;font-size:13px;color:#B03A2E;margin:4px 2px 2px;font-weight:600}
+    .at-guesses{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+    .at-g{display:grid;grid-template-columns:1fr auto 26px 44px;align-items:center;gap:8px;background:#fff;border:1px solid #DCD7CC;border-radius:8px;padding:8px 10px;font-size:15px}
+    .at-g .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .at-g .d{font-variant-numeric:tabular-nums;color:#4A4A4A;font-size:14px;text-align:right;white-space:nowrap}
+    .at-g .p{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+    .at-g svg{width:22px;height:22px;display:block;margin:0 auto}
+    .at-g .ok{color:#2F7A4F;font-weight:700;text-align:center}
+    .at-g.hit{border-color:#2F7A4F;background:#EEF6F0}
+    .at-more{font-size:12px;color:#A39E93;text-align:center}
+    .at-card{background:#fff;border:1px solid #DCD7CC;border-radius:12px;padding:14px;margin:2px 0 10px;text-align:center}
+    .at-kick{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4A4A4A}
+    .at-big{font-family:'Libre Baskerville',serif;font-weight:700;font-size:24px;margin:6px 0 4px;line-height:1.2}
+    .at-lede{font-family:'Libre Baskerville',serif;font-style:italic;color:#4A4A4A;margin:0 0 10px;font-size:14px}
+    .at-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .at-choices button{background:#F9F8F4;border:1.5px solid #DCD7CC;border-radius:8px;padding:12px 8px;font-weight:700;font-size:15px;line-height:1.2;min-height:54px}
+    .at-choices button:disabled{cursor:default;opacity:1}
+    .at-choices button.right{background:#EEF6F0;border-color:#2F7A4F;color:#2F7A4F}
+    .at-choices button.wrong{background:#FBEDEB;border-color:#B03A2E;color:#B03A2E}
+    .at-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+    .at-result div{background:#F9F8F4;border-radius:8px;padding:10px}
+    .at-result b{display:block;font-family:'Libre Baskerville',serif;font-size:22px}
+    .at-result span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A4A4A}
+    .at-share{background:#F9F8F4;border:1px dashed #DCD7CC;border-radius:6px;padding:10px;font-size:14px;white-space:pre-line;margin-bottom:10px}
+    .at-cta{width:100%;background:#121212;color:#F9F8F4 !important;border:none;border-radius:6px;padding:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+    .at-quiet{background:transparent;color:#121212 !important;border:1px solid #DCD7CC}
+    .at-next{font-size:13px;color:#4A4A4A;margin-top:8px}
+    .at-prac{display:flex;gap:6px;margin-top:8px}
+    .at-prac button{flex:1;background:transparent;border:1px solid #DCD7CC;border-radius:6px;padding:10px 4px;font-size:13px;font-weight:700}
+    main:has(.at-root:not(.at-stage)){padding-top:12px}
+    .at-root.at-typing{padding-bottom:70vh}
+    .at-how{margin-top:10px}
+    /* inside the Gauntlet the stage is a tighter, shorter column */
+    .at-stage{max-width:440px;padding:0 2px}
+    .at-stage .at-clues{gap:4px;margin-bottom:6px}
+    .at-stage .at-clue{padding:3px 8px;font-size:12px}
+    .at-stage .at-g{padding:6px 9px;font-size:14px}
+    .at-stage .at-card{padding:10px;margin:0}
+    .at-stage .at-big{font-size:20px;margin:4px 0}
+    .at-stage .at-lede{margin-bottom:8px}
+    @media (prefers-reduced-motion:reduce){.at-clue.new{animation:none}.at-pulse{display:none}}
   </style>
   <script>
     tailwind.config = {
@@ -2008,8 +2099,12 @@
       sygnal:    { name: 'Sygnal',    goal: 'Make 6 matches · miss +3s',        color: '#6B3E66' },
       chromatic: { name: 'Chromatic', goal: 'Get 8 right · miss +5s',           color: '#8A5A12' },
       trace:     { name: 'Trace',     goal: 'Clear 3 levels · miss +5s',        color: '#1F5F6B' },
-      link:      { name: 'Link',      goal: 'Find the linking word · miss +5s', color: '#3A3530' }
+      link:      { name: 'Link',      goal: 'Find the linking word · miss +5s', color: '#3A3530' },
+      atlas:     { name: 'Atlas',     goal: 'Find the country, then its capital · miss +5s', color: '#2A6496' }
     };
+    // today's seven (Atlas replaced Fifteen on 2026-11-28; Fifteen stays defined so older results still draw)
+    const GT_ORDER = ['blitz', 'atlas', 'block', 'sygnal', 'chromatic', 'trace', 'link'];
+    const GT_LEGACY_ORDER = ['blitz', 'fifteen', 'block', 'sygnal', 'chromatic', 'trace', 'link'];
 
     let gtState = null;      // in-memory run state
     let gtGame = null;       // the live mini-game for the current stage
@@ -2056,15 +2151,17 @@
 
     // Today's saved official run on this device (resume / results)
     function gtSaved(ds) { const s = gtLS('gt_run_' + ds); return s && s.date === ds ? s : null; }
-    function gtSave() { if (gtState && !gtState.practice) gtLS('gt_run_' + gtState.date, { date: gtState.date, runId: gtState.runId, idx: gtState.idx, results: gtState.results, penalty: gtState.penalty, elapsed: gtState.elapsed, finished: gtState.finished, final: gtState.final || null, posted: gtState.posted || null }); }
+    function gtSave() { if (gtState && !gtState.practice) gtLS('gt_run_' + gtState.date, { date: gtState.date, runId: gtState.runId, idx: gtState.idx, results: gtState.results, penalty: gtState.penalty, elapsed: gtState.elapsed, finished: gtState.finished, final: gtState.final || null, posted: gtState.posted || null, order: gtState.order }); }
     function hubGauntletStatus() { const s = gtSaved(gtToday()); return s && s.finished && s.final ? s.final : null; }
 
     function initGauntlet() {
       const ds = gtToday();
       const saved = gtSaved(ds);
-      gtState = { date: ds, runNo: gtRunNo(ds), practice: false, phase: 'lobby', order: gtShuffle(Object.keys(GT_STAGES), gtMulberry(gtHash('gauntlet:' + ds))),
+      gtState = { date: ds, runNo: gtRunNo(ds), practice: false, phase: 'lobby', order: gtShuffle(GT_ORDER, gtMulberry(gtHash('gauntlet:' + ds))),
                   idx: 0, results: [], penalty: 0, elapsed: 0, runningSince: null, runId: null, finished: false, board: null, boardErr: null };
       if (saved) {
+        // a run started before Atlas joined keeps the stage order it began with
+        gtState.order = saved.order || gtShuffle(GT_LEGACY_ORDER, gtMulberry(gtHash('gauntlet:' + ds)));
         Object.assign(gtState, { runId: saved.runId, idx: saved.idx || 0, results: saved.results || [], penalty: saved.penalty || 0, elapsed: saved.elapsed || 0, finished: !!saved.finished, final: saved.final, posted: saved.posted });
         if (saved.finished) gtState.phase = 'done';
       }
@@ -2100,14 +2197,14 @@
       const root = document.getElementById('gtRoot'); if (!root) return;
       const s = gtState; const resume = !s.practice && s.runId !== null && s.idx > 0 && !s.finished;
       // the seven game colours, same band as the home tile (fixed order, so it never hints at today's stage order)
-      const band = Object.keys(GT_STAGES).map((k, i) => '<i style="flex:' + [3, 2, 4, 2, 1, 5, 4][i] + ' 1 0;background:' + GT_STAGES[k].color + ';animation-delay:' + (i * 60) + 'ms"></i>').join('');
+      const band = GT_ORDER.map((k, i) => '<i style="flex:' + [3, 2, 4, 2, 1, 5, 4][i] + ' 1 0;background:' + GT_STAGES[k].color + ';animation-delay:' + (i * 60) + 'ms"></i>').join('');
       root.innerHTML = `<div class="gt-screen">
         <div class="gt-band" aria-hidden="true">${band}</div>
         <div class="gt-kicker">${new Date(s.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</div>
         <div class="gt-big">Gauntlet #${s.runNo}${s.practice ? ' <span class="gt-prac">practice</span>' : ''}</div>
         <p class="gt-lede">Seven quick puzzles. One clock.</p>
         <ul class="gt-rules">
-          <li><b>All seven games</b>, in an order you won't see until each one starts.</li>
+          <li><b>Seven games</b>, in an order you won't see until each one starts.</li>
           <li>A <b>stopwatch</b> runs the whole way. Lowest total time wins.</li>
           <li>Mistakes add <b>seconds</b>. Stuck? <b>Skip</b> a stage for +${GT_SKIP_PENALTY}s.</li>
           <li>${s.practice ? 'Practice runs use new puzzles and are not ranked.' : 'Everyone gets the same run today. <b>One official attempt</b>; leaving mid-run doesn\'t reset it.'}</li>
@@ -2288,7 +2385,7 @@
       };
       document.getElementById('gtPractice').onclick = () => {
         Object.assign(gtState, { practice: true, practiceSeed: gtHash('practice:' + Math.random()), phase: 'lobby', idx: 0, results: [], penalty: 0, elapsed: 0, runningSince: null, finished: false, final: null, board: null });
-        gtState.order = gtShuffle(Object.keys(GT_STAGES), gtMulberry(gtState.practiceSeed));
+        gtState.order = gtShuffle(GT_ORDER, gtMulberry(gtState.practiceSeed));
         gtSetPhase('lobby');
       };
     }
@@ -2481,7 +2578,427 @@
       return { solve() { api.done(); }, answer: () => ans };
     }
 
-    const GT_GAMES = { blitz: gtSlider(3, 22), fifteen: gtSlider(4, 40), block: gtBlock, sygnal: gtSygnal, chromatic: gtChromatic, trace: gtTrace, link: gtLink };
+    const GT_GAMES = { blitz: gtSlider(3, 22), fifteen: gtSlider(4, 40), block: gtBlock, sygnal: gtSygnal, chromatic: gtChromatic, trace: gtTrace, link: gtLink, atlas: gtAtlas };
+
+    // ==================== ATLAS DATA ====================
+    // [name, capital, capitalLat, capitalLon, region, landlocked, tier, aliases]
+    // tier: E easy, M medium, H hard, X = guessable but never the daily answer (capital commonly disputed / ambiguous)
+    const AT_COUNTRIES = [
+    ["Afghanistan","Kabul",34.5,69.2,"Southern Asia",1,"M"],
+    ["Albania","Tirana",41.3,19.8,"Southern Europe",0,"M"],
+    ["Algeria","Algiers",36.8,3.1,"Northern Africa",0,"M"],
+    ["Andorra","Andorra la Vella",42.5,1.5,"Southern Europe",1,"H"],
+    ["Angola","Luanda",-8.8,13.2,"Middle Africa",0,"M"],
+    ["Antigua and Barbuda","St. John's",17.1,-61.8,"Caribbean",0,"H"],
+    ["Argentina","Buenos Aires",-34.6,-58.4,"South America",0,"E"],
+    ["Armenia","Yerevan",40.2,44.5,"Western Asia",1,"M"],
+    ["Australia","Canberra",-35.3,149.1,"Australia and New Zealand",0,"E"],
+    ["Austria","Vienna",48.2,16.4,"Western Europe",1,"E"],
+    ["Azerbaijan","Baku",40.4,49.9,"Western Asia",1,"M"],
+    ["Bahamas","Nassau",25.1,-77.3,"Caribbean",0,"M",["The Bahamas"]],
+    ["Bahrain","Manama",26.2,50.6,"Western Asia",0,"H"],
+    ["Bangladesh","Dhaka",23.8,90.4,"Southern Asia",0,"M"],
+    ["Barbados","Bridgetown",13.1,-59.6,"Caribbean",0,"H"],
+    ["Belarus","Minsk",53.9,27.6,"Eastern Europe",1,"M"],
+    ["Belgium","Brussels",50.8,4.4,"Western Europe",0,"E"],
+    ["Belize","Belmopan",17.3,-88.8,"Central America",0,"H"],
+    ["Benin","Porto-Novo",6.5,2.6,"Western Africa",0,"H"],
+    ["Bhutan","Thimphu",27.5,89.6,"Southern Asia",1,"H"],
+    ["Bolivia","Sucre",-19.0,-65.3,"South America",1,"X"],
+    ["Bosnia and Herzegovina","Sarajevo",43.9,18.4,"Southern Europe",0,"M",["Bosnia"]],
+    ["Botswana","Gaborone",-24.7,25.9,"Southern Africa",1,"M"],
+    ["Brazil","Brasília",-15.8,-47.9,"South America",0,"E"],
+    ["Brunei","Bandar Seri Begawan",4.9,114.9,"South-eastern Asia",0,"H"],
+    ["Bulgaria","Sofia",42.7,23.3,"Eastern Europe",0,"M"],
+    ["Burkina Faso","Ouagadougou",12.4,-1.5,"Western Africa",1,"M"],
+    ["Burundi","Gitega",-3.4,29.9,"Eastern Africa",1,"H"],
+    ["Cabo Verde","Praia",14.9,-23.5,"Western Africa",0,"H",["Cape Verde"]],
+    ["Cambodia","Phnom Penh",11.6,104.9,"South-eastern Asia",0,"M"],
+    ["Cameroon","Yaoundé",3.9,11.5,"Middle Africa",0,"M"],
+    ["Canada","Ottawa",45.4,-75.7,"Northern America",0,"E"],
+    ["Central African Republic","Bangui",4.4,18.6,"Middle Africa",1,"H",["CAR"]],
+    ["Chad","N'Djamena",12.1,15.0,"Middle Africa",1,"H"],
+    ["Chile","Santiago",-33.4,-70.7,"South America",0,"E"],
+    ["China","Beijing",39.9,116.4,"Eastern Asia",0,"E"],
+    ["Colombia","Bogotá",4.7,-74.1,"South America",0,"E"],
+    ["Comoros","Moroni",-11.7,43.3,"Eastern Africa",0,"H"],
+    ["Congo","Brazzaville",-4.3,15.3,"Middle Africa",0,"H",["Republic of the Congo","Congo-Brazzaville"]],
+    ["DR Congo","Kinshasa",-4.4,15.3,"Middle Africa",0,"M",["Democratic Republic of the Congo","DRC","Congo-Kinshasa"]],
+    ["Costa Rica","San José",9.9,-84.1,"Central America",0,"M"],
+    ["Côte d'Ivoire","Yamoussoukro",6.8,-5.3,"Western Africa",0,"M",["Ivory Coast"]],
+    ["Croatia","Zagreb",45.8,16.0,"Southern Europe",0,"M"],
+    ["Cuba","Havana",23.1,-82.4,"Caribbean",0,"E"],
+    ["Cyprus","Nicosia",35.2,33.4,"Western Asia",0,"M"],
+    ["Czechia","Prague",50.1,14.4,"Eastern Europe",1,"E",["Czech Republic"]],
+    ["Denmark","Copenhagen",55.7,12.6,"Northern Europe",0,"E"],
+    ["Djibouti","Djibouti",11.6,43.1,"Eastern Africa",0,"H"],
+    ["Dominica","Roseau",15.3,-61.4,"Caribbean",0,"H"],
+    ["Dominican Republic","Santo Domingo",18.5,-69.9,"Caribbean",0,"M"],
+    ["Ecuador","Quito",-0.2,-78.5,"South America",0,"M"],
+    ["Egypt","Cairo",30.0,31.2,"Northern Africa",0,"E"],
+    ["El Salvador","San Salvador",13.7,-89.2,"Central America",0,"M"],
+    ["Equatorial Guinea","Malabo",3.8,8.8,"Middle Africa",0,"H"],
+    ["Eritrea","Asmara",15.3,38.9,"Eastern Africa",0,"H"],
+    ["Estonia","Tallinn",59.4,24.7,"Northern Europe",0,"M"],
+    ["Eswatini","Mbabane",-26.3,31.1,"Southern Africa",1,"H",["Swaziland"]],
+    ["Ethiopia","Addis Ababa",9.0,38.7,"Eastern Africa",1,"M"],
+    ["Fiji","Suva",-18.1,178.4,"Melanesia",0,"H"],
+    ["Finland","Helsinki",60.2,24.9,"Northern Europe",0,"E"],
+    ["France","Paris",48.9,2.4,"Western Europe",0,"E"],
+    ["Gabon","Libreville",0.4,9.5,"Middle Africa",0,"H"],
+    ["Gambia","Banjul",13.5,-16.6,"Western Africa",0,"H",["The Gambia"]],
+    ["Georgia","Tbilisi",41.7,44.8,"Western Asia",0,"M"],
+    ["Germany","Berlin",52.5,13.4,"Western Europe",0,"E"],
+    ["Ghana","Accra",5.6,-0.2,"Western Africa",0,"M"],
+    ["Greece","Athens",38.0,23.7,"Southern Europe",0,"E"],
+    ["Grenada","St. George's",12.1,-61.7,"Caribbean",0,"H"],
+    ["Guatemala","Guatemala City",14.6,-90.5,"Central America",0,"M"],
+    ["Guinea","Conakry",9.5,-13.7,"Western Africa",0,"H"],
+    ["Guinea-Bissau","Bissau",11.9,-15.6,"Western Africa",0,"H"],
+    ["Guyana","Georgetown",6.8,-58.2,"South America",0,"H"],
+    ["Haiti","Port-au-Prince",18.5,-72.3,"Caribbean",0,"M"],
+    ["Honduras","Tegucigalpa",14.1,-87.2,"Central America",0,"M"],
+    ["Hungary","Budapest",47.5,19.0,"Eastern Europe",1,"E"],
+    ["Iceland","Reykjavík",64.1,-21.9,"Northern Europe",0,"M"],
+    ["India","New Delhi",28.6,77.2,"Southern Asia",0,"E"],
+    ["Indonesia","Jakarta",-6.2,106.8,"South-eastern Asia",0,"E"],
+    ["Iran","Tehran",35.7,51.4,"Southern Asia",0,"M"],
+    ["Iraq","Baghdad",33.3,44.4,"Western Asia",0,"M"],
+    ["Ireland","Dublin",53.3,-6.3,"Northern Europe",0,"E"],
+    ["Israel","Jerusalem",31.8,35.2,"Western Asia",0,"X"],
+    ["Italy","Rome",41.9,12.5,"Southern Europe",0,"E"],
+    ["Jamaica","Kingston",18.0,-76.8,"Caribbean",0,"M"],
+    ["Japan","Tokyo",35.7,139.7,"Eastern Asia",0,"E"],
+    ["Jordan","Amman",31.9,35.9,"Western Asia",0,"M"],
+    ["Kazakhstan","Astana",51.2,71.4,"Central Asia",1,"M"],
+    ["Kenya","Nairobi",-1.3,36.8,"Eastern Africa",0,"E"],
+    ["Kiribati","Tarawa",1.3,173.0,"Micronesia",0,"H"],
+    ["Kuwait","Kuwait City",29.4,48.0,"Western Asia",0,"M"],
+    ["Kyrgyzstan","Bishkek",42.9,74.6,"Central Asia",1,"H"],
+    ["Laos","Vientiane",18.0,102.6,"South-eastern Asia",1,"M"],
+    ["Latvia","Riga",56.9,24.1,"Northern Europe",0,"M"],
+    ["Lebanon","Beirut",33.9,35.5,"Western Asia",0,"M"],
+    ["Lesotho","Maseru",-29.3,27.5,"Southern Africa",1,"H"],
+    ["Liberia","Monrovia",6.3,-10.8,"Western Africa",0,"H"],
+    ["Libya","Tripoli",32.9,13.2,"Northern Africa",0,"M"],
+    ["Liechtenstein","Vaduz",47.1,9.5,"Western Europe",1,"H"],
+    ["Lithuania","Vilnius",54.7,25.3,"Northern Europe",0,"M"],
+    ["Luxembourg","Luxembourg",49.6,6.1,"Western Europe",1,"M"],
+    ["Madagascar","Antananarivo",-18.9,47.5,"Eastern Africa",0,"M"],
+    ["Malawi","Lilongwe",-14.0,33.8,"Eastern Africa",1,"H"],
+    ["Malaysia","Kuala Lumpur",3.1,101.7,"South-eastern Asia",0,"M"],
+    ["Maldives","Malé",4.2,73.5,"Southern Asia",0,"H"],
+    ["Mali","Bamako",12.6,-8.0,"Western Africa",1,"M"],
+    ["Malta","Valletta",35.9,14.5,"Southern Europe",0,"M"],
+    ["Marshall Islands","Majuro",7.1,171.4,"Micronesia",0,"H"],
+    ["Mauritania","Nouakchott",18.1,-16.0,"Western Africa",0,"H"],
+    ["Mauritius","Port Louis",-20.2,57.5,"Eastern Africa",0,"H"],
+    ["Mexico","Mexico City",19.4,-99.1,"Central America",0,"E"],
+    ["Micronesia","Palikir",6.9,158.2,"Micronesia",0,"H",["Federated States of Micronesia"]],
+    ["Moldova","Chișinău",47.0,28.9,"Eastern Europe",1,"H"],
+    ["Monaco","Monaco",43.7,7.4,"Western Europe",0,"M"],
+    ["Mongolia","Ulaanbaatar",47.9,106.9,"Eastern Asia",1,"M"],
+    ["Montenegro","Podgorica",42.4,19.3,"Southern Europe",0,"H"],
+    ["Morocco","Rabat",34.0,-6.8,"Northern Africa",0,"E"],
+    ["Mozambique","Maputo",-26.0,32.6,"Eastern Africa",0,"M"],
+    ["Myanmar","Naypyidaw",19.8,96.1,"South-eastern Asia",0,"M",["Burma"]],
+    ["Namibia","Windhoek",-22.6,17.1,"Southern Africa",0,"M"],
+    ["Nauru","Yaren",-0.5,166.9,"Micronesia",0,"H"],
+    ["Nepal","Kathmandu",27.7,85.3,"Southern Asia",1,"M"],
+    ["Netherlands","Amsterdam",52.4,4.9,"Western Europe",0,"E",["Holland","The Netherlands"]],
+    ["New Zealand","Wellington",-41.3,174.8,"Australia and New Zealand",0,"E"],
+    ["Nicaragua","Managua",12.1,-86.3,"Central America",0,"M"],
+    ["Niger","Niamey",13.5,2.1,"Western Africa",1,"H"],
+    ["Nigeria","Abuja",9.1,7.5,"Western Africa",0,"E"],
+    ["North Korea","Pyongyang",39.0,125.8,"Eastern Asia",0,"M"],
+    ["North Macedonia","Skopje",42.0,21.4,"Southern Europe",1,"H",["Macedonia"]],
+    ["Norway","Oslo",59.9,10.8,"Northern Europe",0,"E"],
+    ["Oman","Muscat",23.6,58.4,"Western Asia",0,"M"],
+    ["Pakistan","Islamabad",33.7,73.1,"Southern Asia",0,"E"],
+    ["Palau","Ngerulmud",7.5,134.6,"Micronesia",0,"H"],
+    ["Panama","Panama City",9.0,-79.5,"Central America",0,"M"],
+    ["Papua New Guinea","Port Moresby",-9.4,147.2,"Melanesia",0,"M"],
+    ["Paraguay","Asunción",-25.3,-57.6,"South America",1,"M"],
+    ["Peru","Lima",-12.0,-77.0,"South America",0,"E"],
+    ["Philippines","Manila",14.6,121.0,"South-eastern Asia",0,"E"],
+    ["Poland","Warsaw",52.2,21.0,"Eastern Europe",0,"E"],
+    ["Portugal","Lisbon",38.7,-9.1,"Southern Europe",0,"E"],
+    ["Qatar","Doha",25.3,51.5,"Western Asia",0,"M"],
+    ["Romania","Bucharest",44.4,26.1,"Eastern Europe",0,"M"],
+    ["Russia","Moscow",55.8,37.6,"Eastern Europe",0,"E"],
+    ["Rwanda","Kigali",-1.9,30.1,"Eastern Africa",1,"M"],
+    ["Saint Kitts and Nevis","Basseterre",17.3,-62.7,"Caribbean",0,"H"],
+    ["Saint Lucia","Castries",14.0,-61.0,"Caribbean",0,"H"],
+    ["Saint Vincent and the Grenadines","Kingstown",13.2,-61.2,"Caribbean",0,"H"],
+    ["Samoa","Apia",-13.8,-171.8,"Polynesia",0,"H"],
+    ["San Marino","San Marino",43.9,12.4,"Southern Europe",1,"H"],
+    ["São Tomé and Príncipe","São Tomé",0.3,6.7,"Middle Africa",0,"H"],
+    ["Saudi Arabia","Riyadh",24.7,46.7,"Western Asia",0,"E"],
+    ["Senegal","Dakar",14.7,-17.4,"Western Africa",0,"M"],
+    ["Serbia","Belgrade",44.8,20.5,"Southern Europe",1,"M"],
+    ["Seychelles","Victoria",-4.6,55.5,"Eastern Africa",0,"H"],
+    ["Sierra Leone","Freetown",8.5,-13.2,"Western Africa",0,"H"],
+    ["Singapore","Singapore",1.3,103.8,"South-eastern Asia",0,"M"],
+    ["Slovakia","Bratislava",48.1,17.1,"Eastern Europe",1,"M"],
+    ["Slovenia","Ljubljana",46.1,14.5,"Southern Europe",0,"M"],
+    ["Solomon Islands","Honiara",-9.4,160.0,"Melanesia",0,"H"],
+    ["Somalia","Mogadishu",2.0,45.3,"Eastern Africa",0,"M"],
+    ["South Africa","Pretoria",-25.7,28.2,"Southern Africa",0,"E"],
+    ["South Korea","Seoul",37.6,127.0,"Eastern Asia",0,"E",["Korea"]],
+    ["South Sudan","Juba",4.9,31.6,"Eastern Africa",1,"H"],
+    ["Spain","Madrid",40.4,-3.7,"Southern Europe",0,"E"],
+    ["Sri Lanka","Sri Jayawardenepura Kotte",6.9,79.9,"Southern Asia",0,"X"],
+    ["Sudan","Khartoum",15.5,32.6,"Northern Africa",0,"M"],
+    ["Suriname","Paramaribo",5.9,-55.2,"South America",0,"H"],
+    ["Sweden","Stockholm",59.3,18.1,"Northern Europe",0,"E"],
+    ["Switzerland","Bern",46.9,7.4,"Western Europe",1,"E"],
+    ["Syria","Damascus",33.5,36.3,"Western Asia",0,"M"],
+    ["Tajikistan","Dushanbe",38.6,68.8,"Central Asia",1,"H"],
+    ["Tanzania","Dodoma",-6.2,35.7,"Eastern Africa",0,"M"],
+    ["Thailand","Bangkok",13.8,100.5,"South-eastern Asia",0,"E"],
+    ["Timor-Leste","Dili",-8.6,125.6,"South-eastern Asia",0,"H",["East Timor"]],
+    ["Togo","Lomé",6.1,1.2,"Western Africa",0,"H"],
+    ["Tonga","Nukuʻalofa",-21.1,-175.2,"Polynesia",0,"H"],
+    ["Trinidad and Tobago","Port of Spain",10.7,-61.5,"Caribbean",0,"H"],
+    ["Tunisia","Tunis",36.8,10.2,"Northern Africa",0,"M"],
+    ["Turkey","Ankara",39.9,32.9,"Western Asia",0,"E",["Türkiye","Turkiye"]],
+    ["Turkmenistan","Ashgabat",37.9,58.4,"Central Asia",1,"H"],
+    ["Tuvalu","Funafuti",-8.5,179.2,"Polynesia",0,"H"],
+    ["Uganda","Kampala",0.3,32.6,"Eastern Africa",1,"M"],
+    ["Ukraine","Kyiv",50.5,30.5,"Eastern Europe",0,"E"],
+    ["United Arab Emirates","Abu Dhabi",24.5,54.4,"Western Asia",0,"M",["UAE"]],
+    ["United Kingdom","London",51.5,-0.1,"Northern Europe",0,"E",["UK","Great Britain","Britain","England"]],
+    ["United States","Washington, D.C.",38.9,-77.0,"Northern America",0,"E",["USA","US","United States of America","America"]],
+    ["Uruguay","Montevideo",-34.9,-56.2,"South America",0,"M"],
+    ["Uzbekistan","Tashkent",41.3,69.3,"Central Asia",1,"M"],
+    ["Vanuatu","Port Vila",-17.7,168.3,"Melanesia",0,"H"],
+    ["Venezuela","Caracas",10.5,-66.9,"South America",0,"M"],
+    ["Vietnam","Hanoi",21.0,105.8,"South-eastern Asia",0,"E",["Viet Nam"]],
+    ["Yemen","Sana'a",15.4,44.2,"Western Asia",0,"M"],
+    ["Zambia","Lusaka",-15.4,28.3,"Eastern Africa",1,"M"],
+    ["Zimbabwe","Harare",-17.8,31.0,"Eastern Africa",1,"M"]
+    ];
+
+    const AT_LAUNCH = '2026-11-28';
+    const AT_MAX = 6;
+    const AT_TIER_NAME = { E: 'Easy', M: 'Medium', H: 'Hard' };
+    const atNorm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const AT_C = AT_COUNTRIES.map(r => ({ name: r[0], cap: r[1], lat: r[2], lon: r[3], region: r[4], landlocked: !!r[5], tier: r[6], keys: [r[0]].concat(r[7] || []).map(atNorm) }));
+    const AT_BY_KEY = new Map(); AT_C.forEach(c => c.keys.forEach(k => AT_BY_KEY.set(k, c)));
+    const AT_BY_NAME = new Map(AT_C.map(c => [c.name, c]));
+    const atRad = d => d * Math.PI / 180;
+    function atDist(a, b) { const dLat = atRad(b.lat - a.lat), dLon = atRad(b.lon - a.lon); const x = Math.sin(dLat / 2) ** 2 + Math.cos(atRad(a.lat)) * Math.cos(atRad(b.lat)) * Math.sin(dLon / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(x)); }
+    function atBearing(a, b) { const y = Math.sin(atRad(b.lon - a.lon)) * Math.cos(atRad(b.lat)); const x = Math.cos(atRad(a.lat)) * Math.sin(atRad(b.lat)) - Math.sin(atRad(a.lat)) * Math.cos(atRad(b.lat)) * Math.cos(atRad(b.lon - a.lon)); return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; }
+    const atProx = km => Math.max(0, Math.round(100 * (1 - km / 20015)));
+    const atMiles = km => Math.round(km * 0.621371);
+    const atColor = p => p >= 100 ? '#2F7A4F' : p >= 90 ? '#3E8E5A' : p >= 75 ? '#C9922E' : p >= 50 ? '#C96A2E' : '#B03A2E';
+    const atEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function atShuffle(a, rng) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function atHash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function atMulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function atToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    // pick a target plus four capital choices (the wrong ones from the same region first)
+    function atPick(pool, rng) {
+      const target = pool[Math.floor(rng() * pool.length)];
+      const same = atShuffle(AT_C.filter(c => c !== target && c.region === target.region && c.tier !== 'X'), rng);
+      const others = atShuffle(AT_C.filter(c => c !== target && c.region !== target.region && c.tier !== 'X'), rng);
+      const choices = atShuffle([target].concat(same.concat(others).slice(0, 3)), rng).map(c => c.cap);
+      return { target, choices };
+    }
+    // the daily puzzle: Mon–Tue easy, Wed–Fri medium, Sat–Sun hard (same weekly ramp as the other games)
+    function atDaily(ds) {
+      const dow = new Date(ds + 'T00:00:00').getDay();
+      const tier = (dow === 1 || dow === 2) ? 'E' : (dow === 0 || dow === 6) ? 'H' : 'M';
+      return Object.assign({ tier }, atPick(AT_C.filter(c => c.tier === tier), atMulberry(atHash('atlas:' + ds))));
+    }
+    function atDayNo(ds) { return Math.max(1, Math.round((new Date(ds + 'T00:00:00') - new Date(AT_LAUNCH + 'T00:00:00')) / 864e5) + 1); }
+    function atClues(t) {
+      return [
+        { k: 'Region', v: t.region },
+        { k: 'Coast', v: t.landlocked ? 'Landlocked' : 'Has a coastline' },
+        { k: 'Hemisphere', v: (t.lat >= 0 ? 'Northern' : 'Southern') + ', ' + (t.lon >= 0 ? 'Eastern' : 'Western') },
+        { k: 'Letters', v: t.name.replace(/[^A-Za-zÀ-ÿ]/g, '').length + (t.name.includes(' ') ? ' (' + t.name.split(/[ -]/).length + ' words)' : '') },
+        { k: 'Starts with', v: t.name[0] },
+        { k: 'Capital starts with', v: t.cap[0] }
+      ];
+    }
+    const atArrow = deg => `<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${deg}deg)"><path d="M12 3l6 9h-4v9h-4v-9H6z" fill="currentColor"/></svg>`;
+    function atMapSVG(st) {
+      const W = 360, LAT0 = 72, LAT1 = -46, H = LAT0 - LAT1, px = c => [c.lon + 180, LAT0 - c.lat];
+      const done = st.phase !== 'guess';
+      let g = '';
+      for (const c of AT_C) { const [x, y] = px(c); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="rgba(255,255,255,.55)"/>`; }
+      st.guesses.forEach((gc, i) => { const [x, y] = px(gc.c); const p = atProx(gc.km); const last = i === st.guesses.length - 1;
+        g += `<circle cx="${x}" cy="${y}" r="${last ? 4.4 : 3.4}" fill="${p >= 100 ? '#5FD08A' : p >= 75 ? '#F2C14E' : p >= 50 ? '#F08A4B' : '#F26B5B'}" stroke="#fff" stroke-width=".8"/>`;
+        if (last && !done) g += `<text class="at-lbl" x="${Math.min(x + 6, W - 46)}" y="${y - 5}">${atEsc(gc.c.name)}</text>`; });
+      if (done) { const [x, y] = px(st.target);
+        g += `<circle class="at-pulse" cx="${x}" cy="${y}" r="4" fill="none" stroke="#5FD08A" stroke-width="1.2"><animate attributeName="r" values="3;10;3" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="4.2" fill="#5FD08A" stroke="#fff" stroke-width=".9"/><text class="at-lbl" x="${Math.min(x + 7, W - 70)}" y="${y + 3}">${atEsc(st.target.name)}</text>`; }
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="World map of capital cities with your guesses"><line x1="0" x2="${W}" y1="${LAT0}" y2="${LAT0}" stroke="rgba(255,255,255,.18)" stroke-width=".5" stroke-dasharray="3 3"/>${g}</svg>`;
+    }
+
+    // Shared game board, used by the daily Atlas page and by the Gauntlet's Atlas stage.
+    // cfg: { target, choices, guesses (names), phase, capPick, compact, header(st), done(st), onGuess(c, hit, st), onCapital(ok, st), onState(st) }
+    function atEngine(root, cfg) {
+      const st = { target: cfg.target, choices: cfg.choices, phase: cfg.phase || 'guess', capPick: cfg.capPick || null, newClue: -1, guesses: [] };
+      (cfg.guesses || []).forEach(n => { const c = AT_BY_NAME.get(n); if (c) st.guesses.push(atMakeGuess(c, st.target)); });
+      function atMakeGuess(c, t) { const km = c === t ? 0 : Math.max(1, atDist(c, t)); return { c, km, deg: atBearing(c, t) }; }
+      function suggestions(q) {
+        const n = atNorm(q); if (!n) return [];
+        const taken = new Set(st.guesses.map(g => g.c)), seen = new Set(), out = [];
+        const push = c => { if (!seen.has(c) && !taken.has(c)) { seen.add(c); out.push(c); } };
+        AT_C.forEach(c => { if (c.keys.some(k => k.startsWith(n))) push(c); });
+        AT_C.forEach(c => { if (c.keys.some(k => k.includes(n))) push(c); });
+        return out.slice(0, 5);
+      }
+      function draw() {
+        const used = st.guesses.length, found = st.guesses.some(g => g.km === 0);
+        const all = atClues(st.target), shown = st.phase === 'guess' ? Math.min(all.length, used + 1) : all.length;
+        const clues = all.map((c, i) => i < shown
+          ? `<span class="at-clue ${i === st.newClue ? 'new' : ''}"><small>${c.k}</small><b>${atEsc(c.v)}</b></span>`
+          : `<span class="at-clue locked"><small>${c.k}</small><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></span>`).join('');
+        const list = st.guesses.slice().reverse();   // newest first, right under the input
+        const visible = cfg.compact ? list.slice(0, 3) : list;
+        const rows = visible.map(g => { const p = atProx(g.km), hit = g.km === 0;
+          return `<div class="at-g ${hit ? 'hit' : ''}"><span class="n">${atEsc(g.c.name)}</span><span class="d">${hit ? 'Found it' : atMiles(g.km).toLocaleString() + ' mi'}</span>${hit ? '<span class="ok">✓</span>' : `<span class="ar" style="color:${atColor(p)}">${atArrow(g.deg)}</span>`}<span class="p" style="color:${atColor(p)}">${p}%</span></div>`; }).join('')
+          + (list.length > visible.length ? `<div class="at-more">+ ${list.length - visible.length} earlier</div>` : '');
+        const tries = `<div class="at-tries" aria-label="guesses used">${Array.from({ length: AT_MAX }, (_, i) => `<i class="${i < used ? (st.guesses[i].km === 0 ? 'win' : 'used') : ''}"></i>`).join('')}</div>`;
+        let action = '';
+        if (st.phase === 'guess') {
+          action = `<div class="at-inrow"><input id="atInp" placeholder="Type a country…" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-label="Country guess"><button class="at-go" id="atGo">Guess</button><div class="at-sugg" id="atSugg" hidden></div></div><div class="at-msg" id="atMsg"></div>`;
+        } else if (st.phase === 'capital') {
+          action = `<div class="at-card"><div class="at-kick">${found ? 'Country found in ' + used + '/' + AT_MAX : 'The country was'}</div><div class="at-big">${atEsc(st.target.name)}</div>
+            <p class="at-lede">${cfg.compact ? 'Now pick its capital' : 'Bonus round: what is its capital?'}</p>
+            <div class="at-choices">${st.choices.map((c, i) => `<button data-atc="${i}">${atEsc(c)}</button>`).join('')}</div></div>`;
+        } else if (cfg.done) action = cfg.done(st);
+        const map = `<div class="at-map ${cfg.compact ? 'compact' : ''}">${atMapSVG(st)}${cfg.compact ? '' : '<div class="at-maptag">Every dot is a capital city</div>'}</div>`;
+        if (cfg.compact) {
+          // Gauntlet stage: input near the top (above the keyboard), map underneath; the capital round is just the card
+          root.innerHTML = st.phase === 'guess'
+            ? `<div class="at-ctries">${tries}</div><div class="at-clues">${clues}</div>${action}<div class="at-guesses">${rows}</div>${map}`
+            : action;
+          const area = root.closest('.gt-area'), m = root.querySelector('.at-map');
+          if (area && m && area.scrollHeight > area.clientHeight) m.style.display = 'none';
+          bind(); st.newClue = -1; return;
+        }
+        root.innerHTML = `${cfg.header ? cfg.header(st, tries) : ''}
+          ${map}
+          <div class="at-clues">${clues}</div>
+          ${action}
+          ${!cfg.compact && used === 0 && st.phase === 'guess' ? '<p class="at-how">Guess the country in <b>6 tries</b>. Each guess shows how far away it is and which way to go, and every miss unlocks a clue. Then name its <b>capital</b>.</p>' : ''}
+          <div class="at-guesses">${rows}</div>`;
+        bind();
+        st.newClue = -1;
+      }
+      function guess(c) {
+        const msg = root.querySelector('#atMsg');
+        if (!c) { if (msg) msg.textContent = 'Pick a country from the list.'; return; }
+        if (st.guesses.some(g => g.c === c)) { if (msg) msg.textContent = 'Already guessed.'; return; }
+        const g = atMakeGuess(c, st.target); st.guesses.push(g);
+        const hit = g.km === 0;
+        if (hit || st.guesses.length >= AT_MAX) st.phase = 'capital'; else st.newClue = st.guesses.length;
+        if (cfg.onGuess) cfg.onGuess(c, hit, st);
+        if (cfg.onState) cfg.onState(st);
+        draw();
+        const inp = root.querySelector('#atInp'); if (inp) inp.focus();
+      }
+      function pickCap(i) {
+        if (st.phase !== 'capital') return;
+        st.capPick = st.choices[i]; st.phase = 'done';
+        const ok = st.capPick === st.target.cap;
+        if (cfg.onState) cfg.onState(st);
+        if (cfg.onCapital) cfg.onCapital(ok, st);
+        if (root.isConnected) draw();
+      }
+      function bind() {
+        const inp = root.querySelector('#atInp');
+        if (inp) {
+          const box = root.querySelector('#atSugg'); let list = [], act = 0;
+          const drawSugg = () => { list = suggestions(inp.value); act = 0; box.hidden = !list.length;
+            box.innerHTML = list.map((c, i) => `<button type="button" data-i="${i}" class="${i === act ? 'act' : ''}">${atEsc(c.name)}</button>`).join(''); };
+          const submit = () => { const exact = AT_BY_KEY.get(atNorm(inp.value)); guess(exact || (list.length ? list[act] : null)); };
+          inp.oninput = () => { const m = root.querySelector('#atMsg'); if (m) m.textContent = ''; drawSugg(); };
+          inp.onkeydown = e => {
+            if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && list.length) { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length; [...box.children].forEach((b, i) => b.classList.toggle('act', i === act)); }
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            if (e.key === 'Escape') box.hidden = true;
+          };
+          // on phones, lift the clues to the top of the screen so the input, suggestions and guesses all sit above the keyboard
+          inp.onfocus = () => { if (cfg.compact || innerWidth >= 640) return; root.classList.add('at-typing');
+            setTimeout(() => { const c = root.querySelector('.at-clues'); if (c && document.activeElement === inp) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }); }, 120); };
+          inp.onblur = () => root.classList.remove('at-typing');
+          box.onpointerdown = e => e.preventDefault();   // keep the keyboard up while tapping a suggestion
+          box.onclick = e => { const b = e.target.closest('[data-i]'); if (b) guess(list[+b.dataset.i]); };
+          root.querySelector('#atGo').onclick = submit;
+        }
+        root.querySelectorAll('[data-atc]').forEach(b => b.onclick = () => pickCap(+b.dataset.atc));
+        if (cfg.bind) cfg.bind(root, st);
+      }
+      draw();
+      return { st, guess, pickCap, redraw: draw };
+    }
+
+    // ---------- the daily Atlas page (#atlas) ----------
+    let atState = null, atGame = null;
+    function atSaveKey(ds) { return 'atlas_' + ds; }
+    function atLoad(ds) { try { const s = JSON.parse(localStorage.getItem(atSaveKey(ds)) || 'null'); return s && s.date === ds ? s : null; } catch (e) { return null; } }
+    function hubAtlasStatus() { const s = atLoad(atToday()); if (!s || s.phase !== 'done') return null; return s.found ? 'Solved today' : 'Played today'; }
+    function initAtlas() {
+      const ds = atToday(), d = atDaily(ds), saved = atLoad(ds);
+      atState = { date: ds, dayNo: atDayNo(ds), practice: false, tier: d.tier, target: d.target, choices: d.choices,
+                  guesses: saved ? saved.guesses : [], phase: saved ? saved.phase : 'guess', capPick: saved ? saved.capPick : null };
+      render();
+    }
+    function renderAtlasPage() { return '<div id="atRoot" class="at-root"></div>'; }
+    function atMount() {
+      if (currentMode !== 'ATLAS' || !atState) return;
+      const root = document.getElementById('atRoot'); if (!root) return;
+      const s = atState;
+      atGame = atEngine(root, {
+        target: s.target, choices: s.choices, guesses: s.guesses, phase: s.phase, capPick: s.capPick,
+        header: (st, tries) => `<div class="at-top"><div><h2 class="at-title">Atlas</h2><div class="at-sub">${s.practice ? 'Practice · ' + AT_TIER_NAME[s.tier] : '#' + s.dayNo + ' · ' + new Date(s.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long' }) + ' · ' + AT_TIER_NAME[s.tier]}</div></div>${tries}</div>`,
+        onState: st => {
+          s.guesses = st.guesses.map(g => g.c.name); s.phase = st.phase; s.capPick = st.capPick;
+          if (!s.practice) try { localStorage.setItem(atSaveKey(s.date), JSON.stringify({ date: s.date, guesses: s.guesses, phase: s.phase, capPick: s.capPick, found: st.guesses.some(g => g.km === 0) })); } catch (e) {}
+        },
+        done: st => {
+          const used = st.guesses.length, found = st.guesses.some(g => g.km === 0), capOk = st.capPick === st.target.cap;
+          const share = `Atlas #${s.dayNo} — ${found ? 'country in ' + used + '/' + AT_MAX : 'country missed'} · capital ${capOk ? '✓' : '✗'}\ndaily15.xyz`;
+          return `<div class="at-card"><div class="at-kick">${s.practice ? 'Practice round' : 'Atlas #' + s.dayNo + ' complete'}</div><div class="at-big">${atEsc(st.target.name)} · ${atEsc(st.target.cap)}</div>
+            <div class="at-choices" style="margin-top:10px">${st.choices.map(c => `<button disabled class="${c === st.target.cap ? 'right' : (c === st.capPick ? 'wrong' : '')}">${atEsc(c)}</button>`).join('')}</div>
+            <div class="at-result"><div><b>${found ? used + '/' + AT_MAX : '—'}</b><span>Country</span></div><div><b style="color:${capOk ? '#2F7A4F' : '#B03A2E'}">${capOk ? 'Correct' : 'Missed'}</b><span>Capital</span></div></div>
+            ${s.practice ? '<button class="at-cta at-quiet" id="atBack">Back to today\'s result</button>' : `<div class="at-share" id="atShareTxt">${atEsc(share)}</div><button class="at-cta" id="atShare">Share result</button><div class="at-next">A new country arrives at midnight.</div>`}
+            <div class="at-kick" style="margin-top:14px">Practice another (doesn't change today's result)</div>
+            <div class="at-prac"><button data-atp="E">Easy</button><button data-atp="M">Medium</button><button data-atp="H">Hard</button></div></div>`;
+        },
+        bind: (root, st) => {
+          root.querySelectorAll('[data-atp]').forEach(b => b.onclick = () => {
+            const p = atPick(AT_C.filter(c => c.tier === b.dataset.atp), atMulberry(atHash('atlas-practice:' + Math.random())));
+            atState = { date: s.date, dayNo: s.dayNo, practice: true, tier: b.dataset.atp, target: p.target, choices: p.choices, guesses: [], phase: 'guess', capPick: null };
+            atMount(); window.scrollTo(0, 0);
+          });
+          const back = root.querySelector('#atBack'); if (back) back.onclick = () => initAtlas();
+          const sh = root.querySelector('#atShare');
+          if (sh) sh.onclick = async () => { const t = root.querySelector('#atShareTxt').textContent;
+            try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+            try { await navigator.clipboard.writeText(t); sh.textContent = 'Copied'; } catch (e) { sh.textContent = 'Copy the text above'; } };
+        }
+      });
+    }
+
+    // ---------- the Gauntlet's Atlas stage ----------
+    // Easy/medium countries only, never today's Atlas answer. Miss +5s, running out of guesses +10s, wrong capital +5s.
+    function gtAtlas(root, rng, api) {
+      let avoid = null; try { avoid = atDaily(gtState.date).target; } catch (e) {}
+      const pick = atPick(AT_C.filter(c => (c.tier === 'E' || c.tier === 'M') && c !== avoid), rng);
+      const box = document.createElement('div'); box.className = 'at-root at-stage'; root.appendChild(box);
+      const eng = atEngine(box, {
+        target: pick.target, choices: pick.choices, compact: true,
+        onGuess: (c, hit, st) => { if (!hit) api.penalize(st.guesses.length >= AT_MAX ? 15 : 5); },
+        onCapital: ok => { if (!ok) api.penalize(5); setTimeout(() => { if (box.isConnected) api.done(); }, ok ? 350 : 900); }
+      });
+      return { solve() { api.done(); }, answer: () => pick.target.name, capital: () => pick.target.cap, engine: eng };
+    }
+
 
     // ========== HOME (GAME HUB) + ROUTING ==========
     // Each game has a #hash route so tiles are real links and the browser Back button returns to the hub.
@@ -2502,6 +3019,9 @@
       { route: 'link',      mode: 'LINK',          name: 'Link',      cat: 'Words',      color: '#3A3530', timed: false,
         desc: 'Build the compound-word chain in six tries.',
         icon: '<svg viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="3.5"><g transform="rotate(-35 24 24)"><rect x="4" y="17" width="23" height="14" rx="7"/><rect x="21" y="17" width="23" height="14" rx="7"/></g></svg>' },
+      { route: 'atlas',     mode: 'ATLAS',         name: 'Atlas',     cat: 'Geography',  color: '#2A6496', timed: false,
+        desc: 'Find the country of the day in six tries, then its capital.',
+        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8" ry="19"/><path d="M6 18h36M6 30h36"/><circle cx="31" cy="15" r="3.2" fill="#FFFFFF" stroke="none"/></svg>' },
       { route: 'chromatic', mode: 'COLOR_MATCH',   name: 'Chromatic', cat: 'Perception', color: '#8A5A12', timed: false,
         desc: 'Match the ink color to the word’s meaning.',
         icon: '<svg viewBox="0 0 48 48" fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="2.5"><circle cx="17" cy="18" r="11"/><circle cx="31" cy="18" r="11"/><circle cx="24" cy="30" r="11"/></svg>' },
@@ -2530,6 +3050,7 @@
           const s = JSON.parse(localStorage.getItem('daily15_block_' + getDailySeed()) || 'null');
           return s && s.isComplete ? 'Solved today' : null;
         }
+        if (route === 'atlas') return hubAtlasStatus();
         if (['blitz', 'sygnal', 'chromatic', 'trace'].includes(route)) return officialResult(route) ? 'Played today' : null;
         if (route === 'link') {
           const s = JSON.parse(localStorage.getItem(LK_LS_STATE) || 'null');
@@ -2581,7 +3102,7 @@
 
       const gStat = hubGauntletStatus();
       const gWeights = [3, 2, 4, 2, 1, 5, 4];
-      const gbar = Object.keys(GT_STAGES).map((k, i) => '<i style="flex:' + gWeights[i] + ' 1 0;background:' + GT_STAGES[k].color + ';box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)"></i>').join('');
+      const gbar = GT_ORDER.map((k, i) => '<i style="flex:' + gWeights[i] + ' 1 0;background:' + GT_STAGES[k].color + ';box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)"></i>').join('');
       const gChip = gStat ? check + 'Done · ' + gtFmt(gStat.total) + (gStat.rank ? ' · #' + gStat.rank : '') : 'Daily challenge';
 
       const feature = `
@@ -2590,7 +3111,7 @@
           <div class="hm-ftext">
             <span class="hm-chip">${gChip}</span>
             <h2 class="hm-ftitle">Gauntlet</h2>
-            <p class="hm-fdesc">All seven games, one clock. Today's standings.</p>
+            <p class="hm-fdesc">Seven games, one clock. Today's standings.</p>
             <span class="hm-fplay">${gStat ? 'See standings' : 'Enter'}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
@@ -2651,6 +3172,7 @@
       else if (mode === 'MEMORY_MATRIX') initMemoryMatrix();
       else if (mode === 'LINK') initLink();
       else if (mode === 'GAUNTLET') initGauntlet();
+      else if (mode === 'ATLAS') initAtlas();
       else { currentMode = 'HOME'; render(); }
       window.scrollTo(0, 0);
     }
@@ -2690,6 +3212,7 @@
       attachEventListeners();
       syncHomeCountdown();
       gtMount();
+      atMount();
     }
 
     function renderHeader() {
@@ -2702,7 +3225,7 @@
         year: 'numeric'
       });
 
-      const compact = currentMode === 'GAUNTLET' || currentMode === 'DAILY_15' || currentMode === 'COLOR_MATCH' || currentMode === 'MEMORY_MATRIX' || currentMode === 'BLOCK_LOGIC' || currentMode === 'SYGNAL' || currentMode === 'QUICK_BLITZ' || currentMode === 'LINK';
+      const compact = currentMode === 'ATLAS' || currentMode === 'GAUNTLET' || currentMode === 'DAILY_15' || currentMode === 'COLOR_MATCH' || currentMode === 'MEMORY_MATRIX' || currentMode === 'BLOCK_LOGIC' || currentMode === 'SYGNAL' || currentMode === 'QUICK_BLITZ' || currentMode === 'LINK';
       return `
         <header class="w-full flex flex-col items-center ${compact ? 'pt-2 pb-2 md:pt-8 md:pb-6' : 'pt-8 pb-6'} px-4 border-b border-border-subtle bg-paper relative">
           <div class="absolute right-4 ${compact ? 'top-2 md:top-8' : 'top-8'} md:right-8">
@@ -2800,6 +3323,16 @@
             >
               Trace
             </button>
+            <button
+              id="navAtlas"
+              class="pb-2 text-xs md:text-sm font-sans font-semibold tracking-wide uppercase transition-all duration-300 ${
+                currentMode === 'ATLAS' 
+                  ? 'text-ink border-b-2 border-ink' 
+                  : 'text-ink-light border-b-2 border-transparent hover:text-accent hover:border-accent/30'
+              }"
+            >
+              Atlas
+            </button>
           </nav>
           ${(() => { const g = OFFICIAL_GAMES[currentMode]; const o = g && !showWinModal && officialResult(g); return o ? '<span class="d15-pill">Practice · official: ' + o.text + '</span>' : ''; })()}
         </header>
@@ -2818,6 +3351,7 @@
           ${currentMode === 'MEMORY_MATRIX' ? renderMemoryMatrix() : ''}
           ${currentMode === 'LINK' ? renderLink() : ''}
           ${currentMode === 'GAUNTLET' ? renderGauntlet() : ''}
+          ${currentMode === 'ATLAS' ? renderAtlasPage() : ''}
           ${currentMode === 'COG_GAMEOVER' ? renderCogGameOver() : ''}
         </main>
       `;
@@ -3344,6 +3878,18 @@
                     <li>Memorize highlighted tiles, then tap them from memory.</li>
                     <li>Grid grows as you advance through levels.</li>
                     <li>Three lives — one wrong tile costs a life.</li>
+                  </ul>
+                </section>
+
+                <section class="border-t border-border-subtle pt-6">
+                  <h3 class="font-serif text-xl font-bold mb-2 text-accent">Atlas</h3>
+                  <p class="text-sm mb-3">
+                    One country a day, somewhere on the map of the world's capitals.
+                  </p>
+                  <ul class="list-disc pl-5 text-sm space-y-1 text-ink-light">
+                    <li>Six tries. Each guess shows the distance and direction from its capital to the answer's capital.</li>
+                    <li>Every miss unlocks another clue.</li>
+                    <li>Then pick the capital from four choices. Easier early in the week, harder on weekends.</li>
                   </ul>
                 </section>
               </div>
@@ -4003,7 +4549,7 @@
       const infoBtn = document.getElementById('infoBtn');
       if (infoBtn) infoBtn.onclick = () => { showInfoModal = true; render(); };
 
-      const NAV_ROUTES = { navDaily: 'fifteen', navBlitz: 'blitz', navBlock: 'block', navSygnal: 'sygnal', navChromatic: 'chromatic', navTrace: 'trace', navLink: 'link' };
+      const NAV_ROUTES = { navDaily: 'fifteen', navBlitz: 'blitz', navBlock: 'block', navSygnal: 'sygnal', navChromatic: 'chromatic', navTrace: 'trace', navLink: 'link', navAtlas: 'atlas' };
       Object.keys(NAV_ROUTES).forEach(id => {
         const b = document.getElementById(id);
         if (b) b.onclick = () => navigate(NAV_ROUTES[id]);
