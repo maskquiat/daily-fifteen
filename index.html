@@ -2157,7 +2157,13 @@
     }
 
     // Today's saved official run on this device (resume / results)
-    function gtSaved(ds) { const s = gtLS('gt_run_' + ds); return s && s.date === ds ? s : null; }
+    function gtSaved(ds) {
+      const s = gtLS('gt_run_' + ds);
+      if (!s || s.date !== ds) return null;
+      // runs from Atlas day (Nov 28) or later saved before Atlas joined don't carry a stage order: today's Gauntlet was reset, so start fresh
+      if (!s.order && ds >= '2026-11-28') { try { localStorage.removeItem('gt_run_' + ds); } catch (e) {} return null; }
+      return s;
+    }
     function gtSave() { if (gtState && !gtState.practice) gtLS('gt_run_' + gtState.date, { date: gtState.date, runId: gtState.runId, idx: gtState.idx, results: gtState.results, penalty: gtState.penalty, elapsed: gtState.elapsed, finished: gtState.finished, final: gtState.final || null, posted: gtState.posted || null, order: gtState.order }); }
     function hubGauntletStatus() { const s = gtSaved(gtToday()); return s && s.finished && s.final ? s.final : null; }
 
