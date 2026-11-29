@@ -2515,7 +2515,7 @@
       const GOAL = 8; let right = 0, answer;
       const box = document.createElement('div'); box.className = 'gt-col'; root.appendChild(box);
       box.innerHTML = `<div class="gt-cm-cards"><div class="gt-cm-card"><small>Anchor</small><div class="gt-cm-word" id="gtCmA"></div></div><div class="gt-cm-card"><small>Choice</small><div class="gt-cm-word" id="gtCmB"></div></div></div>
-        <div class="gt-cm-q">Does the <b>ink color</b> of the choice match the <b>meaning</b> of the anchor?</div>
+        <div class="gt-cm-q">Does the color of the <b>right word</b> match the meaning of the <b>left word</b>?</div>
         <div class="gt-cm-btns"><button id="gtCmNo">No</button><button class="yes" id="gtCmYes">Yes</button></div><div class="gt-msg" id="gtCmP"></div>`;
       function deal() {
         const a = gtPick(COLORS, rng), aInk = gtPick(COLORS.filter(c => c !== a), rng); const match = rng() < 0.5;
@@ -3700,7 +3700,7 @@
           </div>
 
           <p class="text-sm font-sans text-ink-light text-center mb-6 max-w-sm leading-relaxed">
-            Does the <strong class="text-ink underline decoration-highlight/30 underline-offset-4">font color</strong> of the choice card match the <strong class="text-ink underline decoration-accent/30 underline-offset-4">word meaning</strong> of the anchor?
+            Does the color of the <strong class="text-ink underline decoration-highlight/30 underline-offset-4">right word</strong> match the meaning of the <strong class="text-ink underline decoration-accent/30 underline-offset-4">left word</strong>?
           </p>
 
           <div class="cog-choice-row">
@@ -3884,7 +3884,7 @@
                     A Stroop-style cognitive control challenge.
                   </p>
                   <ul class="list-disc pl-5 text-sm space-y-1 text-ink-light">
-                    <li>Match the <em>font color</em> of the choice card to the <em>word meaning</em> of the anchor.</li>
+                    <li>Does the color of the <em>right word</em> match the meaning of the <em>left word</em>?</li>
                     <li>Answer Yes or No as quickly as you can.</li>
                     <li>45-second timer — build your score!</li>
                   </ul>
