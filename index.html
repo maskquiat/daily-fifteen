@@ -173,6 +173,22 @@
       animation: pulse-border 2s ease-in-out infinite;
     }
     /* === MOBILE ZERO-SCROLL LAYOUT (game-locked mode) === */
+    /* === SHORT LAPTOP / TV SCREENS: compact game header, boards sized to the window height === */
+    @media (min-width:768px){ .block-board{align-self:flex-start;align-self:start} }
+    @media (min-width:768px) and (max-height:900px){
+      body.game-locked #root > header{padding-top:10px !important;padding-bottom:4px !important}
+      body.game-locked #root > header > div.absolute{top:10px !important}
+      body.game-locked #root > header > div.tracking-widest{display:none}
+      body.game-locked #root > header h1{font-size:28px !important;line-height:1.15 !important;margin-bottom:6px !important}
+      body.game-locked #root > header h1 svg{width:28px !important;height:28px !important}
+      body.game-locked main{padding-top:10px !important;padding-bottom:10px !important}
+      body.game-locked footer{display:none}
+      body.game-locked .fifteen-board{width:min(100%,450px,max(200px,calc(100vh - 215px))) !important}
+      body.game-locked .blitz-board{width:min(100%,337px,max(180px,calc(100vh - 290px))) !important}
+      body.game-locked .block-board{width:min(100%,350px,max(170px,calc(100vh - 330px))) !important}
+      body.game-locked .cog-matrix-grid{width:min(100%,320px,max(180px,calc(100vh - 250px))) !important}
+    }
+
 
     /* === LINK (word chain) — all selectors lk- prefixed === */
     :root {
@@ -428,19 +444,22 @@
       body.game-locked footer { display: none; }
       body.game-locked .blitz-board {
         width: min(100%, 337px, max(220px, calc(100vh - 306px - env(safe-area-inset-top, 0px)))) !important;
-        width: min(100%, 337px, max(220px, calc(100dvh - 306px - env(safe-area-inset-top, 0px)))) !important;
       }
       body.game-locked .fifteen-board {
         width: min(100%, 450px, max(220px, calc(100vh - 250px - env(safe-area-inset-top, 0px)))) !important;
-        width: min(100%, 450px, max(220px, calc(100dvh - 250px - env(safe-area-inset-top, 0px)))) !important;
       }
       body.game-locked .cog-matrix-grid {
-        width: min(320px, 100%, max(200px, calc(100dvh - 300px - env(safe-area-inset-top, 0px)))) !important;
+        width: min(320px, 100%, max(200px, calc(100vh - 300px - env(safe-area-inset-top, 0px)))) !important;
         height: auto !important; margin-bottom: 1rem;
       }
       body.game-locked .block-board {
         width: min(100%, 350px, max(166px, calc(100vh - 378px - env(safe-area-inset-top, 0px)))) !important;
-        width: min(100%, 350px, max(166px, calc(100dvh - 378px - env(safe-area-inset-top, 0px)))) !important;
+      }
+      @supports (height:1dvh){
+        body.game-locked .blitz-board { width: min(100%, 337px, max(220px, calc(100dvh - 306px - env(safe-area-inset-top, 0px)))) !important; }
+        body.game-locked .fifteen-board { width: min(100%, 450px, max(220px, calc(100dvh - 250px - env(safe-area-inset-top, 0px)))) !important; }
+        body.game-locked .cog-matrix-grid { width: min(320px, 100%, max(200px, calc(100dvh - 300px - env(safe-area-inset-top, 0px)))) !important; }
+        body.game-locked .block-board { width: min(100%, 350px, max(166px, calc(100dvh - 378px - env(safe-area-inset-top, 0px)))) !important; }
       }
       body.game-locked .sygnal-mobile-stack {
         flex: 1 1 auto;
@@ -479,10 +498,12 @@
     }
     /* === GAUNTLET — all gt- prefixed === */
     .gt-root{width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;min-height:0;font-family:'Source Sans 3',sans-serif;color:#121212}
-    @media (min-width:768px){ .gt-root.gt-playing{height:min(780px,calc(100dvh - 24px))} }
+    @media (min-width:768px){ .gt-root.gt-playing{height:780px;height:min(780px,calc(100vh - 24px));height:min(780px,calc(100dvh - 24px))} }
     /* while a stage is on screen the run gets the whole window: no footer, no page padding */
     main:has(.gt-playing){padding-top:8px !important;padding-bottom:8px !important}
     body:has(.gt-playing) footer{display:none}
+    body.x-gt-playing main{padding-top:8px !important;padding-bottom:8px !important}
+    body.x-gt-playing footer{display:none}
     .gt-bar{flex:0 0 auto;padding:6px 0 8px;border-bottom:1px solid #DCD7CC}
     .gt-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .gt-brand{font-family:'Libre Baskerville',serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
@@ -507,10 +528,10 @@
     @keyframes gtShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
     .gt-note{font-size:12px;color:#4A4A4A;font-style:italic;font-family:'Libre Baskerville',serif;margin-top:10px;text-align:center}
     .gt-msg{margin-top:12px;font-size:14px;color:#4A4A4A;font-weight:600}
-    .gt-slide{display:grid;gap:6px;background:#EFECE5;padding:8px;border-radius:4px;aspect-ratio:1;width:min(100%,340px,calc(100dvh - 300px))}
+    .gt-slide{display:grid;gap:6px;background:#EFECE5;padding:8px;border-radius:4px;aspect-ratio:1;width:300px;width:min(100%,340px,calc(100vh - 300px));width:min(100%,340px,calc(100dvh - 300px))}
     .gt-slide button{border:1px solid rgba(0,0,0,.06);background:#fff;border-radius:3px;font-family:'Libre Baskerville',serif;font-weight:700;font-size:clamp(18px,6vw,28px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
     .gt-slide button.empty{visibility:hidden}.gt-slide button.home{color:#2F7A4F}
-    .gt-bk-board{display:grid;gap:4px;background:#4a4a4a;padding:6px;border-radius:4px;width:min(100%,250px,calc(100dvh - 380px));aspect-ratio:1}
+    .gt-bk-board{display:grid;gap:4px;background:#4a4a4a;padding:6px;border-radius:4px;width:250px;width:min(100%,250px,calc(100vh - 380px));width:min(100%,250px,calc(100dvh - 380px));aspect-ratio:1}
     .gt-bk-cell{border:none;border-radius:2px;background:#fff;padding:0}
     .gt-bk-cell.x{background:repeating-linear-gradient(45deg,#1d1d1d 0 6px,#333 6px 12px)}
     .gt-bk-cell.ok{outline:3px solid #121212;outline-offset:-3px}.gt-bk-cell.no{outline:3px solid #B03A2E;outline-offset:-3px}
@@ -520,7 +541,8 @@
     .gt-bk-mini{display:grid;gap:2px}.gt-bk-mini i{width:11px;height:11px;border-radius:1px;display:block}
     .gt-bk-ghost{position:fixed;z-index:80;pointer-events:none;display:grid;opacity:.9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
     .gt-bk-ghost i{display:block;border-radius:2px}
-    .gt-sy-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;--s:min(calc(100vw - 28px),340px,calc((100dvh - 262px)/2))}
+    .gt-sy-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;--s:min(calc(100vw - 28px),340px,calc((100vh - 262px)/2))}
+    @supports (height:1dvh){ .gt-sy-wrap{--s:min(calc(100vw - 28px),340px,calc((100dvh - 262px)/2))} }
     .gt-sy-card{position:relative;background:#fff;border:1px solid #DCD7CC;border-radius:50%;width:var(--s);height:var(--s);flex:0 0 auto;overflow:hidden}
     .gt-sy-card button{position:absolute;width:calc(var(--s)*.27);height:calc(var(--s)*.27);margin:calc(var(--s)*-.135) 0 0 calc(var(--s)*-.135);border:none;background:transparent;padding:0}
     .gt-sy-card img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
@@ -532,7 +554,7 @@
     .gt-cm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
     .gt-cm-btns button{border:1px solid #DCD7CC;background:#fff;border-radius:8px;padding:16px 0;font-weight:700;font-size:20px}
     .gt-cm-btns button.yes{background:#2C3E50;color:#fff;border-color:#2C3E50}
-    .gt-tr-grid{display:grid;gap:7px;aspect-ratio:1;width:min(100%,300px,calc(100dvh - 330px))}
+    .gt-tr-grid{display:grid;gap:7px;aspect-ratio:1;width:280px;width:min(100%,300px,calc(100vh - 330px));width:min(100%,300px,calc(100dvh - 330px))}
     .gt-tr-grid button{border:1px solid #e5e5e5;border-radius:4px;background:#F0F0F0}
     .gt-tr-grid button.lit{background:#2C3E50}.gt-tr-grid button.got{background:#2F7A4F}.gt-tr-grid button.bad{background:#B03A2E}
     .gt-lk-w{font-family:'Libre Baskerville',serif;font-weight:700;font-size:26px;letter-spacing:2px}
@@ -613,6 +635,7 @@
     a.hm-tile:focus-visible{outline:3px solid #2C3E50;outline-offset:3px}
     .hm-iconwrap{flex:1 1 auto;min-height:40px;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
     .hm-icon{--i:56px;width:var(--i);height:var(--i);border-radius:calc(var(--i) * .225);display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 1px 2px rgba(18,18,18,.12),0 6px 14px -6px rgba(18,18,18,.35)}
+    @media (min-width:768px) and (min-height:600px){ .hm-icon{--i:96px} }
     @supports (width:1cqh){ .hm-icon{--i:max(40px,min(100cqh,100cqw,128px))} }
     .hm-icon svg{width:58%;height:58%}
     .hm-text{text-align:center;width:100%}
@@ -649,7 +672,8 @@
     @media (max-width:639px){
       .hm-tile:not(.hm-next):not(.hm-feature){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;row-gap:2px;padding:8px 10px}
       .hm-tile:not(.hm-next):not(.hm-feature) .hm-iconwrap{grid-row:1/3;width:auto;min-height:0;container-type:normal}
-      .hm-tile:not(.hm-next):not(.hm-feature) .hm-icon{--i:clamp(34px,calc((100dvh - 380px) / 7),54px)}
+      .hm-tile:not(.hm-next):not(.hm-feature) .hm-icon{--i:clamp(34px,calc((100vh - 380px) / 7),54px)}
+      @supports (height:1dvh){ .hm-tile:not(.hm-next):not(.hm-feature) .hm-icon{--i:clamp(34px,calc((100dvh - 380px) / 7),54px)} }
       .hm-tile:not(.hm-next):not(.hm-feature) .hm-text{text-align:left;align-self:end}
       .hm-tile:not(.hm-next):not(.hm-feature) .hm-meta{align-self:start;justify-content:flex-start;font-size:12px}
       .hm-tile:not(.hm-next):not(.hm-feature) .hm-timing svg{width:12px;height:12px}
@@ -658,7 +682,8 @@
     @media (max-width:639px) and (max-height:700px){
       .hm-tile{padding:10px;gap:4px}
       .hm-iconwrap{min-height:30px}
-      .hm-icon{--i:max(30px,min(100cqh,100cqw,128px))}
+      .hm-icon{--i:44px}
+      @supports (width:1cqh){ .hm-icon{--i:max(30px,min(100cqh,100cqw,128px))} }
       .hm-board{--t:14px}
       .hm-tile:not(.hm-next) .hm-cat{display:none}
       .hm-fdesc{display:none}
@@ -741,8 +766,10 @@
     .at-maptag{position:absolute;left:10px;bottom:7px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
     .at-map.compact{margin:2px 0 0;border-radius:10px}
     .gt-area:has(.at-stage){justify-content:flex-start;padding-top:4px}
+    .gt-area.x-at-stage{justify-content:flex-start;padding-top:4px}
     .at-stage .at-card{margin-top:6px}
     .gt-area:has(.at-stage) .gt-toast{top:auto;bottom:10px;z-index:8}
+    .gt-area.x-at-stage .gt-toast{top:auto;bottom:10px;z-index:8}
     .at-ctries{display:flex;justify-content:center;margin-bottom:6px}
     .at-how{font-size:13px;color:#4A4A4A;line-height:1.4;margin:0 2px 8px}
     .at-how b{color:#121212}
@@ -794,6 +821,7 @@
     .at-prac{display:flex;gap:6px;margin-top:8px}
     .at-prac button{flex:1;background:transparent;border:1px solid #DCD7CC;border-radius:6px;padding:10px 4px;font-size:13px;font-weight:700}
     main:has(.at-root:not(.at-stage)){padding-top:12px}
+    main.x-at-root{padding-top:12px}
     .at-root.at-typing{padding-bottom:70vh}
     .at-how{margin-top:10px}
     /* inside the Gauntlet the stage is a tighter, shorter column */
@@ -4721,6 +4749,38 @@
     window.addEventListener('hashchange', () => applyRoute());
     window.addEventListener('popstate', () => applyRoute());
     applyRoute(true);
+  </script>
+
+  <script>
+    // Older browsers (many smart-TV browsers): mirror :has() rules with classes, and keep square
+    // boards square where aspect-ratio isn't supported. Does nothing visible on modern browsers.
+    (function () {
+      var SQUARE = '.gt-slide,.gt-bk-board,.gt-tr-grid,.blitz-board,.fifteen-board,.block-board,.cog-matrix-grid';
+      var queued = false;
+      function fix() {
+        queued = false;
+        var b = document.body; if (!b) return;
+        b.classList.toggle('x-gt-playing', !!document.querySelector('.gt-playing'));
+        var areas = document.querySelectorAll('.gt-area');
+        for (var i = 0; i < areas.length; i++) areas[i].classList.toggle('x-at-stage', !!areas[i].querySelector('.at-stage'));
+        var mains = document.querySelectorAll('main');
+        for (var j = 0; j < mains.length; j++) mains[j].classList.toggle('x-at-root', !!mains[j].querySelector('.at-root:not(.at-stage)'));
+        var els = document.querySelectorAll(SQUARE);
+        for (var k = 0; k < els.length; k++) {
+          var el = els[k];
+          if (el.getAttribute('data-sq')) el.style.removeProperty('height');
+          var w = el.offsetWidth, h = el.offsetHeight;
+          if (w > 0 && h < w - 4) { el.style.setProperty('height', w + 'px', 'important'); el.setAttribute('data-sq', '1'); }
+        }
+      }
+      function queue() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(fix); } }
+      function start() {
+        if (window.MutationObserver) new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+        window.addEventListener('resize', queue);
+        queue();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+    })();
   </script>
 </body>
 </html>
