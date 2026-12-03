@@ -2566,7 +2566,13 @@
     }
 
     function gtTrace(root, rng, api) {
-      const LEVELS = [[3, 3], [3, 4], [4, 5]]; let lv = 0, targets, found, phase;
+      // [board size, tiles lit] per level, ramping through the week by the run's date:
+      // Mon–Tue 3×3·3×3·4×4, Wed–Fri 3×3·4×4·4×4, Sat–Sun 3×3·4×4·5×5
+      const dow = new Date(gtState.date + 'T00:00:00').getDay();
+      const LEVELS = (dow === 0 || dow === 6) ? [[3, 3], [4, 5], [5, 6]]
+        : (dow >= 3 && dow <= 5) ? [[3, 3], [4, 4], [4, 5]]
+        : [[3, 3], [3, 4], [4, 5]];
+      let lv = 0, targets, found, phase;
       const grid = document.createElement('div'); grid.className = 'gt-tr-grid'; root.appendChild(grid);
       const msg = document.createElement('div'); msg.className = 'gt-msg'; root.appendChild(msg);
       function start() {
