@@ -810,6 +810,11 @@
     .at-choices button:disabled{cursor:default;opacity:1}
     .at-choices button.right{background:#EEF6F0;border-color:#2F7A4F;color:#2F7A4F}
     .at-choices button.wrong{background:#FBEDEB;border-color:#B03A2E;color:#B03A2E}
+    .at-choices button.dim{opacity:.45}
+    .at-verdict{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;padding:4px 12px;border-radius:999px;margin:2px 0 4px}
+    .at-verdict.ok{background:#EEF6F0;color:#2F7A4F}
+    .at-verdict.no{background:#FBEDEB;color:#B03A2E}
+    .at-stage .at-big + .at-verdict{margin:0 0 10px}
     .at-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
     .at-result div{background:#F9F8F4;border-radius:8px;padding:10px}
     .at-result b{display:block;font-family:'Libre Baskerville',serif;font-size:22px}
@@ -2919,9 +2924,18 @@
         if (st.phase === 'guess') {
           action = `<div class="at-inrow"><input id="atInp" placeholder="Type a country…" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-label="Country guess"><button class="at-go" id="atGo">Guess</button><div class="at-sugg" id="atSugg" hidden></div></div><div class="at-msg" id="atMsg"></div>`;
         } else if (st.phase === 'capital') {
-          action = `<div class="at-card"><div class="at-kick">${found ? 'Country found in ' + used + '/' + AT_MAX : 'The country was'}</div><div class="at-big">${atEsc(st.target.name)}</div>
+          const verdict = cfg.compact
+            ? (found ? '<div class="at-verdict ok">✓ Correct country</div>' : '<div class="at-verdict no">✗ Out of guesses</div>') : '';
+          action = `<div class="at-card">${verdict}<div class="at-kick">${found ? 'Country found in ' + used + '/' + AT_MAX : 'The country was'}</div><div class="at-big">${atEsc(st.target.name)}</div>
             <p class="at-lede">${cfg.compact ? 'Now pick its capital' : 'Bonus round: what is its capital?'}</p>
             <div class="at-choices">${st.choices.map((c, i) => `<button data-atc="${i}">${atEsc(c)}</button>`).join('')}</div></div>`;
+        } else if (cfg.compact && st.phase === 'done') {
+          // Gauntlet stage: keep the card up for a moment so the player can see how the capital went
+          const ok = st.capPick === st.target.cap;
+          action = `<div class="at-card">${found ? '<div class="at-verdict ok">✓ Correct country</div>' : '<div class="at-verdict no">✗ Out of guesses</div>'}
+            <div class="at-big">${atEsc(st.target.name)}</div>
+            ${ok ? '<div class="at-verdict ok">✓ Correct capital</div>' : `<div class="at-verdict no">✗ The capital is ${atEsc(st.target.cap)}</div>`}
+            <div class="at-choices">${st.choices.map(c => `<button disabled class="${c === st.target.cap ? 'right' : c === st.capPick ? 'wrong' : 'dim'}">${atEsc(c)}${c === st.target.cap ? ' ✓' : c === st.capPick ? ' ✗' : ''}</button>`).join('')}</div></div>`;
         } else if (cfg.done) action = cfg.done(st);
         const map = `<div class="at-map ${cfg.compact ? 'compact' : ''}">${atMapSVG(st)}${cfg.compact ? '' : '<div class="at-maptag">Every dot is a capital city</div>'}</div>`;
         if (cfg.compact) {
@@ -3047,7 +3061,8 @@
       const eng = atEngine(box, {
         target: pick.target, choices: pick.choices, compact: true,
         onGuess: (c, hit, st) => { if (!hit) api.penalize(st.guesses.length >= AT_MAX ? 15 : 5); },
-        onCapital: ok => { if (!ok) api.penalize(5); setTimeout(() => { if (box.isConnected) api.done(); }, ok ? 350 : 900); }
+        // stop the clock while the result shows, so reading it doesn't cost the player time
+        onCapital: ok => { if (!ok) api.penalize(5); gtPauseClock(); setTimeout(() => { if (box.isConnected) api.done(); }, ok ? 1100 : 1800); }
       });
       return { solve() { api.done(); }, answer: () => pick.target.name, capital: () => pick.target.cap, engine: eng };
     }
